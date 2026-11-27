@@ -1,0 +1,32 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Secrets & Env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig*
+
+# Python (Phase 2~3)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/

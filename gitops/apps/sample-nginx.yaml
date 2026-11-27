@@ -1,0 +1,27 @@
+# ==============================================================================
+# Phase 1 완료 기준 검증용 샘플 Application
+# - Git 레포에 매니페스트 Push 시 ArgoCD가 자동으로 Sync/Self-Heal 하는지 검증
+# - TODO: GitHub 레포지토리 생성 후 repoURL 변경 (make set-repo 활용)
+# ==============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-nginx
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yunss719/Kube-ai-responder.git
+    targetRevision: main
+    path: gitops/manifests/sample-nginx
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

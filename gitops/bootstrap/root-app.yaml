@@ -1,0 +1,29 @@
+# ==============================================================================
+# ArgoCD App-of-Apps (Root Application)
+# - 이 파일만 최초 1회 클러스터에 적용하면, 이후 gitops/apps/ 아래 추가되는
+#   모든 앱(Prometheus, Loki, Demo App, AI Responder 등)을 ArgoCD가 자동 동기화합니다.
+# - TODO: GitHub 레포지토리 생성 후 아래 repoURL을 본인 주소로 변경하세요.
+#   (또는: make set-repo REPO_URL=https://github.com/아이디/레포명.git)
+# ==============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-app
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yunss719/Kube-ai-responder.git
+    targetRevision: main
+    path: gitops/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
